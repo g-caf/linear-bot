@@ -48,6 +48,8 @@ export const installationStore = {
 
     return {
       team: { id: workspace.teamId, name: workspace.teamName ?? undefined },
+      enterprise: undefined,
+      user: { id: '', token: undefined, scopes: [] },
       bot: {
         token: decryptedBotToken,
         userId: workspace.botUserId ?? '',
@@ -56,7 +58,7 @@ export const installationStore = {
       },
       tokenType: 'bot',
       isEnterpriseInstall: false,
-    } as Installation;
+    } as unknown as Installation;
   },
 
   deleteInstallation: async (

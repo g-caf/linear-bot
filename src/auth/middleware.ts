@@ -98,7 +98,7 @@ export const requireLinearAuthAction: ActionMiddleware = async ({ body, client, 
     
     if ('channel' in body && body.channel) {
       await client.chat.postEphemeral({
-        channel: body.channel.id,
+        channel: body.channel.id as string,
         user: userId,
         blocks: [
           {

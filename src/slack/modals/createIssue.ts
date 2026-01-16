@@ -1,4 +1,5 @@
-import type { AllMiddlewareArgs, SlackViewMiddlewareArgs, WebClient } from "@slack/bolt";
+import type { AllMiddlewareArgs, SlackViewMiddlewareArgs } from "@slack/bolt";
+import type { WebClient } from "@slack/web-api";
 import { LinearMcpClient } from "../../linear/client.js";
 import { getLinearToken } from "../../auth/linear.js";
 import { getWorkspaceByTeamId } from "../../auth/slack.js";

@@ -53,6 +53,10 @@ export function registerMentions(app: App): void {
     const slackTeamId = event.team ?? "";
     const text = event.text;
 
+    if (!slackUserId) {
+      return;
+    }
+
     const intent = parseIntent(text);
 
     try {
@@ -62,7 +66,7 @@ export function registerMentions(app: App): void {
           break;
 
         case "connect":
-          const authUrl = generateAuthUrl(slackUserId, slackTeamId);
+          const authUrl = generateAuthUrl(slackUserId!, slackTeamId);
           await say({
             text: `Connect your Linear account to get started:\n<${authUrl}|Click here to authorize Linear>`,
             thread_ts: event.ts,
@@ -70,18 +74,18 @@ export function registerMentions(app: App): void {
           break;
 
         case "my_issues":
-          await handleMyIssues(event, say, slackUserId, slackTeamId);
+          await handleMyIssues(event, say, slackUserId, slackTeamId!);
           break;
 
         case "issue":
           if (intent.issueId) {
-            await handleIssue(event, say, slackUserId, slackTeamId, intent.issueId);
+            await handleIssue(event, say, slackUserId, slackTeamId!, intent.issueId);
           }
           break;
 
         case "search":
           if (intent.query) {
-            await handleSearch(event, say, slackUserId, slackTeamId, intent.query);
+            await handleSearch(event, say, slackUserId, slackTeamId!, intent.query);
           } else {
             await say({
               text: "What would you like to search for? Just tell me what you're looking for.",
@@ -92,7 +96,7 @@ export function registerMentions(app: App): void {
 
         case "update":
           if (intent.update) {
-            await handleUpdate(event, say, slackUserId, slackTeamId, intent.update);
+            await handleUpdate(event, say, slackUserId, slackTeamId!, intent.update);
           }
           break;
 
@@ -296,10 +300,9 @@ async function handleUpdate(
 
     // If assignee is a Slack user ID, we need to look them up
     // For now, we'll try to use their display name or pass through
-    if (updates.assignee && updates.assignee.match(/^U[A-Z0-9]+$/)) {
+    if (updates.assignee && typeof updates.assignee === 'string' && /^U[A-Z0-9]+$/.test(updates.assignee)) {
       // It's a Slack user ID - Linear MCP should handle lookup by name
       // We'll leave it for now and can enhance later with Slack->Linear user mapping
-      updates.assignee = updates.assignee;
     }
 
     // Build a human-readable summary of changes
@@ -360,15 +363,16 @@ function buildChangesSummary(updates: Record<string, any>): string {
     parts.push(`priority → *${priorityNames[updates.priority] || updates.priority}*`);
   }
 
-  if (updates.assignee) {
-    if (updates.assignee === "me") {
+  const assignee = updates.assignee;
+  if (assignee && typeof assignee === 'string') {
+    if (assignee === "me") {
       parts.push("assigned to *you*");
-    } else if (updates.assignee === "") {
+    } else if (assignee === "") {
       parts.push("*unassigned*");
-    } else if (updates.assignee.match(/^U[A-Z0-9]+$/)) {
-      parts.push(`assigned to <@${updates.assignee}>`);
+    } else if (/^U[A-Z0-9]+$/.test(assignee)) {
+      parts.push(`assigned to <@${assignee}>`);
     } else {
-      parts.push(`assigned to *${updates.assignee}*`);
+      parts.push(`assigned to *${assignee}*`);
     }
   }
 

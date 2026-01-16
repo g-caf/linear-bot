@@ -9,6 +9,7 @@ export interface CreateIssueParams {
   assigneeId?: string;
   projectId?: string;
   stateId?: string;
+  [key: string]: unknown;
 }
 
 export interface UpdateIssueParams {
@@ -31,6 +32,7 @@ export interface UpdateIssueParams {
   blockedBy?: string[];
   relatedTo?: string[];
   duplicateOf?: string;
+  [key: string]: unknown;
 }
 
 export interface SearchIssuesParams {
@@ -38,11 +40,13 @@ export interface SearchIssuesParams {
   teamId?: string;
   assigneeId?: string;
   limit?: number;
+  [key: string]: unknown;
 }
 
 export interface AddCommentParams {
   issueId: string;
   body: string;
+  [key: string]: unknown;
 }
 
 export class LinearMcpClient {

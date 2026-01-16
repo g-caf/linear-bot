@@ -1,4 +1,5 @@
-import type { AllMiddlewareArgs, SlackViewMiddlewareArgs, WebClient } from "@slack/bolt";
+import type { AllMiddlewareArgs, SlackViewMiddlewareArgs } from "@slack/bolt";
+import type { WebClient } from "@slack/web-api";
 
 export const EDIT_ISSUE_CALLBACK_ID = "edit_issue_modal";
 

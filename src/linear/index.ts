@@ -1,3 +1,5 @@
+import { LinearMcpClient } from "./client.js";
+
 export {
   LinearMcpClient,
   CreateIssueParams,
@@ -12,6 +14,6 @@ export {
   formatIssuePreview,
 } from "./formatters.js";
 
-export function createLinearClient(accessToken: string): LinearMcpClient {
+export function createLinearClient(accessToken: string) {
   return new LinearMcpClient(accessToken);
 }
