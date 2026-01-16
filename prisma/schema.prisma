@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SlackWorkspace {
+  id              String   @id @default(uuid())
+  teamId          String   @unique
+  teamName        String?
+  botToken        String   // encrypted
+  botUserId       String?
+  installedAt     DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  users           SlackUser[]
+}
+
+model SlackUser {
+  id              String   @id @default(uuid())
+  slackUserId     String
+  workspaceId     String
+  workspace       SlackWorkspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  
+  linearAccount   LinearAccount?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([slackUserId, workspaceId])
+}
+
+model LinearAccount {
+  id              String   @id @default(uuid())
+  slackUserId     String   @unique
+  slackUser       SlackUser @relation(fields: [slackUserId], references: [id], onDelete: Cascade)
+  
+  linearUserId    String
+  linearEmail     String?
+  linearName      String?
+  
+  accessToken     String   // encrypted
+  refreshToken    String?  // encrypted
+  tokenExpiresAt  DateTime?
+  scopes          String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model AuditLog {
+  id              String   @id @default(uuid())
+  slackTeamId     String
+  slackUserId     String
+  action          String
+  details         Json?
+  createdAt       DateTime @default(now())
+}

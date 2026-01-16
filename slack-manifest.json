@@ -1,0 +1,53 @@
+{
+  "display_information": {
+    "name": "Linear Bot",
+    "description": "Manage Linear issues from Slack",
+    "background_color": "#5E6AD2"
+  },
+  "features": {
+    "bot_user": {
+      "display_name": "Linear Bot",
+      "always_online": true
+    },
+    "slash_commands": [
+      {
+        "command": "/linear",
+        "url": "https://holly-actuarian-semijuridically.ngrok-free.dev/slack/events",
+        "description": "Manage Linear issues",
+        "usage_hint": "[connect | create | search | issue | comment]",
+        "should_escape": false
+      }
+    ],
+    "shortcuts": [
+      {
+        "name": "Create Linear Issue",
+        "type": "message",
+        "callback_id": "create_issue_from_message",
+        "description": "Create a Linear issue from this message"
+      }
+    ]
+  },
+  "oauth_config": {
+    "redirect_urls": [
+      "https://holly-actuarian-semijuridically.ngrok-free.dev/slack/oauth/callback"
+    ],
+    "scopes": {
+      "bot": [
+        "commands",
+        "chat:write",
+        "chat:write.public",
+        "users:read",
+        "im:write"
+      ]
+    }
+  },
+  "settings": {
+    "interactivity": {
+      "is_enabled": true,
+      "request_url": "https://holly-actuarian-semijuridically.ngrok-free.dev/slack/events"
+    },
+    "org_deploy_enabled": false,
+    "socket_mode_enabled": false,
+    "token_rotation_enabled": false
+  }
+}

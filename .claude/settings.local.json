@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(lsof:*)",
+      "Bash(cloudflared:*)",
+      "Bash(brew install:*)",
+      "Bash(tar:*)",
+      "Bash(chmod:*)",
+      "Bash(sudo mv:*)",
+      "Bash(~/bin/cloudflared:*)",
+      "Bash(pkill:*)",
+      "Bash(source:*)",
+      "Bash(npx tsx:*)",
+      "Bash(npx tsc:*)",
+      "Bash(timeout 30 tail:*)"
+    ]
+  }
+}
